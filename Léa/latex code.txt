@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{siunitx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Rapport scientifique — Questions 1 à 3},
+  pdfauthor={Daniel}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+% Colonne tableau avec retour à la ligne
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{Rapport scientifique — Questions 1 à 3}\\[0.3em]
+\large Analyse de la performance étudiante et profils d'équipes}
+\author{Daniel}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+\section*{Sources de données et périmètre}
+% ============================================================
+
+Ce document s'appuie sur le plan de travail de l'équipe, la fiche de référence sur les hypothèses et conditions de validité, ainsi que sur le fichier de Nancy
+\texttt{Données/student-performance-analysis-main/moyennes\_equipes\_v1.csv}.
+
+Le fichier actuel de Nancy est un fichier \textbf{agrégé au niveau des équipes}. Il contient une ligne par équipe, la taille de l'équipe \(n\), et les moyennes de Q4, Q5, Q13, Q15 et Q19. Il ne contient \textbf{pas} les réponses individuelles. Par conséquent, l'ACP des équipes peut être reproduite à partir de ce fichier, tandis que les analyses au niveau individuel impliquant Q6, Q14 ou le retrait d'un étudiant extrême ne peuvent pas être reconstruites.
+
+Les résultats numériques rapportés ici sont ceux produits par \texttt{analyse\_m4.py} :
+
+\begin{table}[h]
+\centering
+\caption{Résultats numériques principaux}
+\begin{tabular}{L{9cm} r}
+\toprule
+\textbf{Quantité} & \textbf{Valeur} \\
+\midrule
+Nombre de réponses reçues dans le projet & 37 \\
+Nombre d'étudiants éligibles après filtrage Q2 & 32 \\
+Nombre d'équipes observées dans le fichier de Nancy & 8 \\
+Tailles des équipes & 4, 5, 4, 4, 4, 5, 4, 2 \\
+Total des tailles d'équipes & 32 \\
+ACP centrée : inertie expliquée par l'axe 1 & 80{,}12\,\% \\
+ACP centrée : inertie expliquée par l'axe 2 & 13{,}28\,\% \\
+ACP centrée-réduite : inertie expliquée par l'axe 1 & 47{,}96\,\% \\
+ACP centrée-réduite : inertie expliquée par l'axe 2 & 31{,}50\,\% \\
+Plus grande variance en ACP centrée & Q4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Question 1 — Cadre d'étude}
+% ============================================================
+
+\subsection{Question 1.1 — Quelle est la population cible ?}
+
+La population cible est la population des étudiants d'Efrei concernés par le semestre couvert par le questionnaire. Le questionnaire est anonyme et l'unité d'observation initiale est un étudiant. Le jeu de données contenait 37 réponses reçues. Selon la règle d'éligibilité Q2, 32 étudiants ont complété le semestre à Efrei et ont été retenus pour l'étude statistique ; cinq réponses ont été exclues car Q2 n'était pas égal à « Oui ».
+
+La variable réponse est Q19, la moyenne auto-déclarée obtenue aux quiz de Probabilités et Statistiques, mesurée sur une échelle de 0 à 20. L'objectif principal n'est pas de revendiquer un effet causal, mais de décrire l'échantillon, comparer des groupes pertinents lorsque les conditions le permettent, et explorer la structure des profils moyens d'équipes.
+
+\subsection{Question 1.2 — Quelle est l'unité d'observation à chaque étape ?}
+
+Au stade du questionnaire, une observation correspond à un étudiant. Au stade de l'ACP des équipes, les observations sont les huit moyennes d'équipes fournies par Nancy. Cette distinction est essentielle : un point dans l'ACP des équipes représente un \textbf{profil moyen d'équipe} et non un étudiant individuel. La variabilité entre étudiants à l'intérieur d'une équipe est masquée par l'agrégation.
+
+\subsection{Question 1.3 — Quelles variables ont été collectées ?}
+
+Le questionnaire complet contient les variables suivantes. Aucune variable n'est omise de cet inventaire.
+
+\begin{longtable}{L{1.2cm} L{4.2cm} L{2.8cm} L{3cm} L{4.5cm}}
+\caption{Dictionnaire complet des variables}\\
+\toprule
+\textbf{Code} & \textbf{Question / variable} & \textbf{Type} & \textbf{Rôle} & \textbf{Mesure et codage} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Code} & \textbf{Question / variable} & \textbf{Type} & \textbf{Rôle} & \textbf{Mesure et codage} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Q1 & À quelle équipe appartenez-vous ? & Qualitative nominale, 8 catégories & Identification et agrégation par équipe & Choix unique : Équipe 1 à Équipe 8. \\
+Q2 & Avez-vous complété le semestre couvert par l'enquête à Efrei ? & Qualitative binaire & Filtre d'éligibilité & Choix unique : Oui / Non. Seules les réponses « Oui » sont éligibles. \\
+Q3 & À quel point vous sentez-vous nerveux ou anxieux en examen ? & Qualitative ordinale, 4 niveaux & Explicative & Choix unique ordonné de « Pas du tout » à « Beaucoup ». \\
+Q4 & Heures de travail rémunéré dans une semaine typique & Quantitative discrète & Explicative & Saisie numérique en heures par semaine ; 0 signifie aucun travail rémunéré. \\
+Q5 & Heures d'utilisation de l'IA pour l'école par jour & Quantitative discrète & Explicative & Saisie numérique en heures par jour, de 0 à 24. \\
+Q6 & Pouvez-vous imaginer étudier sans IA ? & Qualitative binaire & Explicative & Choix unique : Oui / Non. « Non » est la catégorie utilisée pour le test de proportion. \\
+Q7 & Trajet aller simple domicile–Efrei & Qualitative ordinale, 5 classes & Explicative & Choix unique par classes ordonnées de temps de trajet. \\
+Q8 & Heures d'activité physique ou de sport par semaine & Qualitative ordinale, 4 classes & Explicative & Choix unique par classes ordonnées d'heures. \\
+Q9 & Nombre de boissons caféinées dans une semaine typique & Qualitative ordinale, 5 classes & Explicative & Choix unique par classes ordonnées de nombre. \\
+Q10 & Répartition du temps de travail entre seul et avec d'autres étudiants & Qualitative ordinale & Explicative & Choix unique de « Toujours seul » à « Environ moitié seul, moitié avec d'autres ». \\
+Q11 & Sommeil réel moyen par nuit durant les 7 jours avant l'examen numérique & Qualitative ordinale, 5 classes & Explicative & Choix unique par classes ordonnées d'heures de sommeil. Regroupement de référence : au moins 6 h vs moins de 6 h. \\
+Q12 & Jours par semaine de révision hors cours & Qualitative ordinale & Explicative & Choix unique par classes ordonnées de fréquence. \\
+Q13 & Temps d'écran non académique par jour & Quantitative continue & Explicative & Saisie numérique en heures par jour ; décimales autorisées. \\
+Q14 & Espace de travail calme et dédié à la maison & Qualitative binaire & Explicative (analyse principale de Daniel) & Choix unique : Oui / Non. \\
+Q15 & Anciens sujets d'examen de Mathématiques complétés en entier & Quantitative discrète & Explicative & Saisie d'entier, 0 inclus. \\
+Q16 & Fréquence d'étude indépendante des Mathématiques & Qualitative ordinale, 5 options & Explicative & Choix unique ordonné, de l'étude uniquement avant les examens à quatre fois ou plus par semaine. \\
+Q17 & Lieu le plus fréquent de révision ou de devoirs & Qualitative nominale, 4 options & Explicative & Choix unique : catégories de lieux d'étude. \\
+Q18 & Anticipation habituelle des révisions & Qualitative ordinale, 4 classes & Explicative & Choix unique par classes ordonnées de temps avant l'examen. \\
+Q19 & Moyenne aux quiz de Probabilités et Statistiques & Quantitative continue & Réponse / performance & Note auto-déclarée sur une échelle de 0 à 20. \\
+\end{longtable}
+
+\subsection{Question 1.4 — Quelles variables sont utilisées dans le bloc de Daniel ?}
+
+Le bloc de Daniel utilise Q1 pour l'identifiant d'équipe, Q4, Q5, Q13, Q15 et Q19 pour l'ACP des équipes, Q14 pour l'analyse de l'espace de travail calme, et Q6 pour le tableau de contingence illustratif Q14 \(\times\) Q6. Q2 est utilisé pour définir l'éligibilité. Les autres variables du questionnaire restent dans le dictionnaire complet mais ne sont pas analysées dans ce bloc.
+
+\subsection{Question 1.5 — Quels sont les principaux biais et limites ?}
+
+\begin{table}[h]
+\centering
+\caption{Biais et limites}
+\begin{tabular}{L{6cm} L{9cm}}
+\toprule
+\textbf{Limite} & \textbf{Conséquence scientifique} \\
+\midrule
+Échantillon volontaire & Les répondants peuvent différer de la population étudiante complète ; un biais de sélection est possible. \\
+Plan observationnel & Une association ne peut pas être interprétée comme un effet causal. La causalité inverse et les facteurs de confusion non mesurés restent possibles. \\
+Mesure transversale & L'enquête couvre une période limitée et n'établit pas l'ordre temporel. \\
+Variables auto-déclarées & La mémoire, l'arrondi et la désirabilité sociale peuvent affecter le travail, l'usage de l'IA, le temps d'écran, le sommeil et les notes. \\
+Petites tailles d'équipes & Une moyenne d'équipe basée sur 2 à 5 étudiants peut changer substantiellement si une réponse individuelle change. \\
+Agrégation & Les moyennes d'équipes suppriment la variabilité intra-équipe et ne doivent pas être interprétées comme des observations individuelles. \\
+Fichier individuel manquant & Q14, Q6, les moyennes individuelles de groupe et l'analyse de sensibilité prévue sur l'étudiant extrême ne peuvent pas être recalculés à partir du CSV actuel. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Question 2 — Formulation statistique}
+% ============================================================
+
+\subsection{Question 2.1 — Pourquoi formuler les questions de recherche statistiquement ?}
+
+Une question vague telle que « l'environnement d'étude influence-t-il les notes ? » ne définit ni ce qui est estimé ni comment l'incertitude doit être contrôlée. Une formulation statistique identifie le paramètre de population, énonce une hypothèse nulle et une hypothèse alternative, fixe le risque d'erreur de première espèce et spécifie la règle de décision. Cela évite qu'une différence visuelle dans un petit échantillon soit présentée comme une conclusion générale ou causale.
+
+Toute inférence formelle est menée au risque d'erreur de première espèce \(\alpha = 5\,\%\), correspondant à des intervalles de confiance à 95\,\%. Une non-rejection d'une hypothèse nulle ne prouve pas que le nul est vrai ; cela signifie que l'échantillon ne fournit pas suffisamment de preuves contre lui selon la procédure choisie.
+
+\subsection{Question 2.2 — Quels paramètres de population sont pertinents ?}
+
+\begin{table}[h]
+\centering
+\caption{Paramètres de population}
+\begin{tabular}{L{1.4cm} L{4cm} L{5cm} L{4.5cm}}
+\toprule
+\textbf{Symbole} & \textbf{Paramètre} & \textbf{Interprétation} & \textbf{Données requises} \\
+\midrule
+\(\mu\) & Moyenne population de Q19 & Note moyenne aux quiz de Probabilités et Statistiques dans la population cible & Valeurs individuelles de Q19 \\
+\(p_6\) & Proportion population répondant « Non » à Q6 & Proportion incapable d'imaginer étudier sans IA & Valeurs individuelles de Q6 \\
+\(p_{14}\) & Proportion population répondant « Oui » à Q14 & Proportion disposant d'un espace de travail calme et dédié & Valeurs individuelles de Q14 \\
+\(\mu_{14,Yes}\) & Moyenne de Q19 parmi les étudiants Q14 = Oui & Note moyenne des étudiants déclarant un espace calme & Valeurs individuelles de Q14 et Q19 \\
+\(\mu_{14,No}\) & Moyenne de Q19 parmi les étudiants Q14 = Non & Note moyenne des étudiants ne déclarant pas d'espace calme & Valeurs individuelles de Q14 et Q19 \\
+\(\boldsymbol{m}_k\) & Vecteur moyen de l'équipe \(k\) & Profil moyen Q4, Q5, Q13, Q15 et Q19 de l'équipe \(k\) & CSV agrégé de Nancy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les paramètres impliquant Q14 et Q6 ne peuvent pas être estimés à partir du CSV agrégé actuel. Ils nécessitent les données individuelles nettoyées. Le vecteur moyen d'équipe, en revanche, est directement disponible dans le fichier de Nancy.
+
+\subsection{Question 2.3 — Quelles sont les hypothèses des procédures formelles retenues ?}
+
+\begin{table}[h]
+\centering
+\caption{Hypothèses des procédures formelles}
+\begin{tabular}{L{4cm} L{3.5cm} L{3.5cm} L{4cm}}
+\toprule
+\textbf{Question de recherche} & \textbf{Hypothèse nulle \(H_0\)} & \textbf{Hypothèse alternative \(H_1\)} & \textbf{Langage de décision} \\
+\midrule
+La moyenne de Q19 diffère-t-elle de la référence 10/20 ? & \(\mu = 10\) & \(\mu \neq 10\) & Rejeter ou ne pas rejeter \(H_0\) par procédure de Student bilatérale. \\
+La proportion « Non » de Q6 diffère-t-elle de 50\,\% ? & \(p_6 = 0{,}50\) & \(p_6 \neq 0{,}50\) & Rejeter ou ne pas rejeter \(H_0\) par procédure de proportion bilatérale. \\
+Q14 définit-elle une comparaison formelle valide dans l'échantillon actuel ? & Aucune revendication causale formelle & Comparaison descriptive uniquement & Rapporter fréquences et résumés de groupe ; ne pas revendiquer d'effet. \\
+Les profils d'équipes diffèrent-ils dans l'ACP ? & Aucune hypothèse nulle inférentielle testée & Différences exploratoires de profils & Décrire positions, distances et contributions des variables. \\
+Les moyennes d'équipes sont-elles robustes au retrait d'un étudiant extrême ? & Question de sensibilité, pas un test de population & Recalcul après retrait de l'individu extrême & Nécessite les observations individuelles ; en attente avec le CSV actuel. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Question 2.4 — Que signifie un intervalle ou une non-rejection ?}
+
+Un intervalle de confiance à 95\,\% donne une plage de valeurs de paramètres compatibles avec l'échantillon et les hypothèses du modèle utilisées pour le construire. Si un intervalle contient la valeur de référence, cela ne prouve pas l'égalité ; cela signifie que l'égalité ne peut pas être rejetée au niveau correspondant avec cette procédure d'intervalle. Avec de petits groupes, des intervalles larges reflètent une imprécision et un risque élevé d'erreur de seconde espèce.
+
+% ============================================================
+\section{Question 3 — Choix méthodologiques}
+% ============================================================
+
+\subsection{Question 3.1 — Quels outils statistiques sont retenus ?}
+
+\begin{table}[h]
+\centering
+\caption{Outils statistiques retenus}
+\begin{tabular}{L{3.5cm} L{3.2cm} L{3.5cm} L{4.5cm}}
+\toprule
+\textbf{Objectif} & \textbf{Outil retenu} & \textbf{Objet mathématique} & \textbf{Règle de validité / interprétation} \\
+\midrule
+Décrire Q19 & Moyenne, écart-type et autres statistiques descriptives & Estimations échantillonnales & Rapporter la taille d'échantillon et l'échelle de mesure. \\
+Estimer la moyenne globale de Q19 & Intervalle de confiance de Student à 95\,\% & \(\bar{x} \pm t_{n-1;0{,}975}\,s/\sqrt{n}\) & L'écart-type de population est inconnu ; l'indépendance est requise. \\
+Tester \(\mu = 10\) & Test de conformité de Student bilatéral & \(t=(\bar{x}-10)/(s/\sqrt{n})\) & Utiliser \(\alpha=5\,\%\), avec les conditions du cours. \\
+Estimer et tester Q6 & Estimation de proportion, intervalle normal à 95\,\% et test \(z\) bilatéral & \(\hat p \pm 1{,}96\sqrt{\hat p(1-\hat p)/n}\) & Requiert \(n\geq30\), \(np_0\geq5\), et \(n(1-p_0)\geq5\). \\
+Décrire Q14 & Fréquences, proportion et résumés de groupe pour Q19 & Comptes, moyennes et écarts-types de groupe & Le complément de Q14 ne compte que 3 étudiants ; usage descriptif uniquement. \\
+Comparer les profils d'équipes sans réduire & ACP centrée & Matrice de covariance \(\Sigma\) & Les unités et variances d'origine sont préservées ; les variables à forte variance peuvent dominer. \\
+Comparer les profils d'équipes avec échelles égalisées & ACP centrée-réduite & Matrice de corrélation \(R\) & Chaque variable est divisée par son écart-type échantillonnal. \\
+Comparer les profils moyens d'équipes & Distances euclidiennes en espace standardisé & Distance entre vecteurs d'équipes & Une faible distance signifie des moyennes similaires, pas des étudiants identiques. \\
+Montrer la fragilité des moyennes d'équipes & Analyse de sensibilité leave-one-extreme-out & Moyenne d'équipe recalculée & Nécessite le fichier individuel nettoyé ; impossible à partir des seules moyennes d'équipes. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Question 3.2 — Comment l'ACP centrée est-elle calculée ?}
+
+Soit \(X\) la matrice dont les lignes sont les huit équipes et les colonnes Q4, Q5, Q13, Q15 et Q19. La matrice centrée est obtenue en soustrayant la moyenne de chaque colonne :
+
+\[
+X_c = X - \mathbf{1}\bar{x}^{\mathsf{T}}.
+\]
+
+La matrice de covariance échantillonnale est :
+
+\[
+\Sigma = \frac{1}{K-1}X_c^{\mathsf{T}}X_c,
+\]
+
+où \(K=8\) est le nombre d'équipes. Les valeurs propres \(\lambda_j\) sont ordonnées de la plus grande à la plus petite. L'inertie expliquée de l'axe \(j\) est :
+
+\[
+\operatorname{oqe}_j = \frac{\lambda_j}{\operatorname{tr}(\Sigma)}.
+\]
+
+Comme l'ACP est basée sur huit observations d'équipes, au plus sept axes peuvent être non nuls. L'ACP centrée préserve les unités d'origine. Par conséquent, Q4, qui a la plus grande variance dans le tableau actuel, peut exercer une forte influence sur les premiers axes.
+
+\subsection{Question 3.3 — Comment l'ACP centrée-réduite est-elle utilisée pour la comparaison ?}
+
+La matrice centrée-réduite est :
+
+\[
+X_s = \frac{X-\bar{x}}{s},
+\]
+
+où chaque colonne est divisée par son écart-type échantillonnal. La diagonale de la matrice de corrélation résultante \(R\) est égale à un. L'ACP centrée-réduite compare donc les variables sur une échelle standardisée commune au lieu de laisser la plus grande variance d'origine dominer.
+
+\begin{table}[h]
+\centering
+\caption{Inertie expliquée par les deux premiers axes}
+\begin{tabular}{L{5cm} r r L{5cm}}
+\toprule
+\textbf{ACP} & \textbf{Axe 1} & \textbf{Axe 2} & \textbf{Lecture scientifique} \\
+\midrule
+Centrée, basée sur \(\Sigma\) & 80{,}12\,\% & 13{,}28\,\% & Le premier axe est fortement affecté par les variances et unités d'origine, surtout Q4. \\
+Centrée-réduite, basée sur \(R\) & 47{,}96\,\% & 31{,}50\,\% & Les cinq variables ont une variance initiale comparable ; la comparaison de profils est plus équilibrée. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Question 3.4 — Comment interpréter la carte ACP et les distances ?}
+
+Les coordonnées ACP et la matrice de distances euclidiennes standardisées décrivent la proximité entre les huit profils moyens d'équipes. Les équipes proches les unes des autres ont des moyennes similaires sur les cinq variables quantitatives sélectionnées. Les équipes éloignées diffèrent davantage dans leurs profils moyens. Cette interprétation concerne les équipes, non les étudiants individuels à l'intérieur. Comme l'échantillon ne compte que huit observations d'équipes, la carte est exploratoire et sensible à la définition des moyennes d'équipes.
+
+\subsection{Question 3.5 — Pourquoi le test du chi-deux n'est-il pas interprété ?}
+
+Un test d'indépendance du chi-deux requiert, selon la référence du cours, au moins 50 observations et des effectifs théoriques par cellule d'au moins 5. L'échantillon éligible contient 32 étudiants, pas 50. De plus, le groupe Q14 « Non » est très petit, de sorte qu'un tableau Q14 \(\times\) Q6 peut contenir des effectifs théoriques inférieurs à 5. Le tableau peut être affiché comme vérification de validité en annexe, mais aucune statistique de chi-deux ni décision n'est interprétée.
+
+\subsection{Question 3.6 — Quelles méthodes sont délibérément exclues ?}
+
+Les tests de Welch, l'ANOVA, les tests de Mann–Whitney, les tests de Spearman et les tests de signification formels pour les corrélations sont exclus de ce bloc car ils ne font pas partie de la boîte à outils retenue du cours ou ne sont pas requis pour l'analyse assignée. Une association descriptive ne doit pas être décrite comme « significative » sans un test valide soutenu par le cours. Le projet évite également tout langage causal : une association entre une habitude et Q19 ne prouve pas que changer l'habitude changerait la note.
+
+\subsection{Question 3.7 — Que ne peut-on pas calculer à partir du fichier d'entrée actuel ?}
+
+L'analyse de sensibilité demandée retire l'étudiant le plus extrême de chaque équipe et recalcule la moyenne d'équipe. Ce calcul nécessite les observations individuelles. Le CSV actuel de Nancy ne contient que huit moyennes d'équipes et les tailles d'équipes ; il ne peut donc pas produire :
+
+\begin{itemize}[leftmargin=1.5em]
+  \item les fréquences individuelles de Q14 ou les moyennes de groupe de Q19 selon Q14 ;
+  \item le tableau de contingence Q14 \(\times\) Q6 et ses effectifs théoriques ;
+  \item les écarts-types intra-équipes ;
+  \item le décalage d'une moyenne d'équipe après retrait d'un étudiant extrême.
+\end{itemize}
+
+Ces quantités doivent rester explicitement marquées comme \textbf{en attente} jusqu'à ce que le CSV individuel nettoyé soit fourni. Aucun résultat au niveau individuel n'est reconstruit ou inventé à partir du fichier agrégé.
+
+% ============================================================
+\section*{Note sur les données et la reproductibilité}
+% ============================================================
+
+Les calculs décrits dans ce rapport sont produits par \texttt{analyse\_m4.py} à partir de
+\texttt{Données/student-performance-analysis-main/moyennes\_equipes\_v1.csv}. Le script exporte :
+
+\begin{table}[h]
+\centering
+\caption{Sorties du script}
+\begin{tabular}{L{7cm} L{8cm}}
+\toprule
+\textbf{Sortie} & \textbf{Objectif} \\
+\midrule
+\texttt{resultats/coordonnees\_centree.csv} & Coordonnées des équipes et qualité de représentation pour l'ACP centrée. \\
+\texttt{resultats/coordonnees\_centree\_reduite.csv} & Coordonnées des équipes et qualité de représentation pour l'ACP centrée-réduite. \\
+\texttt{resultats/acp\_equipes\_centree.svg} & Carte ACP centrée des équipes. \\
+\texttt{resultats/acp\_equipes\_centree\_reduite.svg} & Carte ACP centrée-réduite des équipes. \\
+\texttt{resultats/distances\_equipes\_standardisees.csv} & Distances deux à deux entre profils d'équipes standardisés. \\
+\texttt{resultats/resultats\_M4.json} & Résultats numériques structurés et limites explicites des données. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les sections du rapport, les calculs et les figures doivent rester synchronisés si un nouveau CSV individuel nettoyé devient disponible.
+
+\end{document}
