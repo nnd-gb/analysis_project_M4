@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500">
+<title>ACP centrée des équipes</title><rect width="100%" height="100%" fill="white"/>
+<line x1="80" y1="420" x2="700" y2="420" stroke="#888"/><line x1="80" y1="80" x2="80" y2="420" stroke="#888"/>
+<text x="380" y="475" text-anchor="middle" font-family="Arial">F1</text>
+<text x="18" y="250" transform="rotate(-90 18 250)" text-anchor="middle" font-family="Arial">F2</text>
+<line x1="250.5" y1="80" x2="250.5" y2="420" stroke="#ddd"/>
+<line x1="80" y1="247.0" x2="700" y2="247.0" stroke="#ddd"/>
+<circle cx="163.0" cy="375.0" r="6" fill="#2563eb"/><text x="172.0" y="379.0" font-family="Arial" font-size="13">Team 1</text>
+<circle cx="229.6" cy="254.8" r="6" fill="#2563eb"/><text x="238.6" y="258.8" font-family="Arial" font-size="13">Team 2</text>
+<circle cx="167.7" cy="125.0" r="6" fill="#2563eb"/><text x="176.7" y="129.0" font-family="Arial" font-size="13">Team 3</text>
+<circle cx="164.2" cy="199.7" r="6" fill="#2563eb"/><text x="173.2" y="203.7" font-family="Arial" font-size="13">Team 4</text>
+<circle cx="334.1" cy="337.0" r="6" fill="#2563eb"/><text x="343.1" y="341.0" font-family="Arial" font-size="13">Team 5</text>
+<circle cx="162.1" cy="125.7" r="6" fill="#2563eb"/><text x="171.1" y="129.7" font-family="Arial" font-size="13">Team 6</text>
+<circle cx="617.9" cy="212.7" r="6" fill="#2563eb"/><text x="626.9" y="216.7" font-family="Arial" font-size="13">Team 7</text>
+<circle cx="164.9" cy="346.0" r="6" fill="#2563eb"/><text x="173.9" y="350.0" font-family="Arial" font-size="13">Team 8</text>
+</svg>
