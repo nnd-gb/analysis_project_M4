@@ -191,7 +191,7 @@ Ces éléments sont signalés comme **non calculables**, et aucun résultat inve
 
 ## Fichiers à utiliser
 
-- `analyse_m4_daniel.py` : relance l'analyse depuis le CSV de Nancy ;
+- `analyse_m4.py` : relance l'analyse depuis le CSV de Nancy ;
 - `resultats/moyennes_equipes_utilisees.csv` : copie contrôlée du tableau d'entrée ;
 - `resultats/coordonnees_centree.csv` : coordonnées et qualité de représentation de l'ACP centrée ;
 - `resultats/coordonnees_centree_reduite.csv` : mêmes informations pour l'ACP centrée-réduite ;
@@ -204,7 +204,7 @@ Ces éléments sont signalés comme **non calculables**, et aucun résultat inve
 Relancer depuis le dossier du projet avec l'environnement Python configuré :
 
 ```text
-python analyse_m4_daniel.py
+python analyse_m4.py
 ```
 
 Le script lit uniquement `Données/student-performance-analysis-main/moyennes_equipes_v1.csv` et recrée les sorties. Il ne modifie ni la fiche d'hypothèses, ni le plan de travail, ni un rapport.
@@ -221,7 +221,7 @@ Le script lit uniquement `Données/student-performance-analysis-main/moyennes_eq
 
 Transmettre la synthèse, la figure centrée, le tableau des coordonnées et le JSON. Pour le rapport ou les slides, reprendre uniquement les chiffres du JSON et préciser qu'il s'agit de moyennes d'équipes. Ne pas présenter ces résultats comme une ACP individuelle.
 """
-    (ROOT / "fiche_utilisation_Daniel.md").write_text(usage, encoding="utf-8")
+    (ROOT / "fiche_utilisation.md").write_text(usage, encoding="utf-8")
 
 
 def main() -> None:
